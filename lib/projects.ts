@@ -3,18 +3,14 @@ import path from 'path'
 import { Octokit } from '@octokit/rest'
 import { unstable_cache } from 'next/cache'
 import bundledProjects from '../content/projects.json'
-import { PROJECT_ACCENTS, type ProjectAccent } from 'lib/project-accents'
+import { PROJECT_ACCENTS } from 'lib/project-accents'
+import {
+  isProjectDemoImage,
+  type Project,
+  type ProjectDemoImage,
+} from 'lib/project-media'
 
-export type Project = {
-  id: string
-  title: string
-  kind: string
-  accent?: ProjectAccent
-  tech: string
-  description: string
-  link: string
-  featured?: boolean
-}
+export type { Project, ProjectDemoImage }
 
 const PROJECTS_FILE = path.join(process.cwd(), 'content', 'projects.json')
 
@@ -28,6 +24,9 @@ function isProject(value: any): value is Project {
     typeof value.description === 'string' &&
     typeof value.link === 'string' &&
     (typeof value.featured === 'undefined' || typeof value.featured === 'boolean') &&
+    (typeof value.youtubeUrl === 'undefined' || typeof value.youtubeUrl === 'string') &&
+    (typeof value.demoImages === 'undefined' ||
+      (Array.isArray(value.demoImages) && value.demoImages.every(isProjectDemoImage))) &&
     (!value.accent || PROJECT_ACCENTS.includes(value.accent))
   )
 }

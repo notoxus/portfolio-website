@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Phuoc Thinh — Aspiring Software & Systems Engineer',
     description:
-      'Phuoc Thinh is a cybersecurity, Linux, and DevSecOps learner who shares practical projects, labs, and technical blog posts.',
+      'Phuoc Thinh is a Cybersecurity, Linux, and DevSecOps learner who shares practical projects, labs, and technical blog posts.',
     url: baseUrl,
     siteName: 'Phuoc Thinh',
     locale: 'en_US',

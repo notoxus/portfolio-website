@@ -1,15 +1,8 @@
 'use client'
 
-import dynamic from 'next/dynamic'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-
-const RichTextEditor = dynamic(() => import('app/components/editor/RichTextEditor'), {
-  ssr: false,
-  loading: () => (
-    <div className="h-[480px] animate-pulse rounded-lg bg-neutral-100 dark:bg-neutral-900" />
-  ),
-})
+import MdxEditor from 'app/components/editor/MdxEditor'
 
 const today = new Date().toISOString().split('T')[0]
 
@@ -62,7 +55,7 @@ export default function NewPostPage() {
   }
 
   return (
-    <div className="max-w-3xl">
+    <div className="max-w-6xl">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-base font-semibold">New post</h2>
         <button
@@ -151,7 +144,11 @@ export default function NewPostPage() {
       <div>
         <label className="text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wide">Content *</label>
         <div className="mt-1">
-          <RichTextEditor onChange={setContent} placeholder="Start writing your post..." />
+          <MdxEditor
+            value={content}
+            onChange={setContent}
+            placeholder="Start writing your post in MDX..."
+          />
         </div>
       </div>
     </div>

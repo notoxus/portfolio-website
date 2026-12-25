@@ -174,6 +174,56 @@ html {
   }
 }
 
+/* ── Showcase infinite horizontal demo marquee ── */
+@keyframes showcase-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.showcase-marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.showcase-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  padding-right: 1rem;
+  animation: showcase-marquee var(--marquee-duration, 28s) linear infinite;
+  will-change: transform;
+}
+
+.showcase-marquee-viewport:hover .showcase-marquee-track,
+.showcase-marquee-track[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-marquee-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .showcase-marquee-track {
+    animation: none;
+  }
+}
+
+.showcase-tabs-scroll {
+  scrollbar-width: none;
+}
+
+.showcase-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 body {
   overflow-x: hidden;
   background:
@@ -476,45 +526,12 @@ html:not(.dark) .preview-canvas {
   object-fit: contain;
 }
 
-.prose [data-media-node] {
-  margin-block: 1.5rem;
-  border-radius: 6px;
-  outline: 2px solid transparent;
-}
-
-.prose [data-media-node].is-selected {
-  outline-color: var(--portfolio-accent);
-}
-
-.prose [data-media-node] .embedded-media {
-  margin-block: 0;
-}
-
-.prose .math-block,
-.prose .tiptap-mathematics-render[data-type='block-math'] {
+.prose .math-block {
   width: 100%;
   margin-block: 1.5rem;
   overflow-x: auto;
   padding: 0.75rem 0.25rem;
   text-align: center;
-}
-
-.prose .tiptap-mathematics-render[data-type='inline-math'] {
-  display: inline-block;
-  margin-inline: 0.12rem;
-  vertical-align: middle;
-}
-
-.prose .tiptap-mathematics-render--editable {
-  cursor: pointer;
-  border-radius: 4px;
-  outline: 1px solid transparent;
-  transition: background-color 150ms ease, outline-color 150ms ease;
-}
-
-.prose .tiptap-mathematics-render--editable:hover {
-  background: color-mix(in srgb, var(--portfolio-accent), transparent 90%);
-  outline-color: color-mix(in srgb, var(--portfolio-accent), transparent 55%);
 }
 
 .prose .mermaid-diagram {
@@ -585,19 +602,6 @@ html:not(.dark) .preview-canvas {
 }
 
 .prose ul ul ul ul > li::marker {
-  content: '\002a\00a0';
-}
-
-/* The editor stores the chosen MDX marker on each list node. */
-.prose ul[data-list-marker='-'] > li::marker {
-  content: '\002d\00a0';
-}
-
-.prose ul[data-list-marker='+'] > li::marker {
-  content: '\002b\00a0';
-}
-
-.prose ul[data-list-marker='*'] > li::marker {
   content: '\002a\00a0';
 }
 

@@ -1,15 +1,8 @@
 'use client'
 
-import dynamic from 'next/dynamic'
 import { useState, useEffect } from 'react'
 import { useRouter, useParams } from 'next/navigation'
-
-const RichTextEditor = dynamic(() => import('app/components/editor/RichTextEditor'), {
-  ssr: false,
-  loading: () => (
-    <div className="h-[480px] animate-pulse rounded-lg bg-neutral-100 dark:bg-neutral-900" />
-  ),
-})
+import MdxEditor from 'app/components/editor/MdxEditor'
 
 export default function EditPostPage() {
   const router = useRouter()
@@ -21,7 +14,6 @@ export default function EditPostPage() {
   const [language, setLanguage] = useState<'vi' | 'en'>('vi')
   const [publishedAt, setPublishedAt] = useState('')
   const [content, setContent] = useState('')
-  const [initialContent, setInitialContent] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [loaded, setLoaded] = useState(false)
@@ -35,7 +27,6 @@ export default function EditPostPage() {
         setCategory(data.metadata.category ?? '')
         setLanguage(data.metadata.language === 'en' ? 'en' : 'vi')
         setPublishedAt(data.metadata.publishedAt ?? '')
-        setInitialContent(data.content ?? '')
         setContent(data.content ?? '')
         setLoaded(true)
       })
@@ -75,7 +66,7 @@ export default function EditPostPage() {
   }
 
   return (
-    <div className="max-w-3xl">
+    <div className="max-w-6xl">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-base font-semibold">Edit: <span className="font-mono text-sm text-neutral-400">{slug}</span></h2>
         <div className="flex items-center gap-3">
@@ -154,7 +145,7 @@ export default function EditPostPage() {
       <div>
         <label className="text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wide">Content *</label>
         <div className="mt-1">
-          {loaded && <RichTextEditor initialContent={initialContent} onChange={setContent} />}
+          <MdxEditor value={content} onChange={setContent} />
         </div>
       </div>
     </div>

@@ -1,42 +1,12 @@
 import Link from 'next/link'
-import type { ReactNode } from 'react'
 import {
   getFeaturedProjects,
   getProjects,
-  type Project,
 } from 'lib/projects'
 import { PROJECT_ACCENT_STYLES } from 'lib/project-accents'
 import { StaggerContainer, StaggerItem } from 'app/components/FadeIn'
 import { getSiteSettings } from 'lib/site-settings'
 import { fontSizeStyle, responsiveFontSizeStyle } from 'lib/font-sizes'
-
-function isExternalLink(href: string) {
-  return href.startsWith('http://') || href.startsWith('https://')
-}
-
-function ProjectAnchor({
-  project,
-  children,
-}: {
-  project: Project
-  children: ReactNode
-}) {
-  const className = 'min-w-0 flex-1'
-
-  if (isExternalLink(project.link)) {
-    return (
-      <a href={project.link} target="_blank" rel="noopener noreferrer" className={className}>
-        {children}
-      </a>
-    )
-  }
-
-  return (
-    <Link href={project.link} className={className}>
-      {children}
-    </Link>
-  )
-}
 
 export async function ProjectList({
   limit,
@@ -77,7 +47,10 @@ export async function ProjectList({
           key={project.title}
           className="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 border-b border-neutral-200/80 px-4 py-4 transition-colors hover:border-blue-500/50 dark:border-neutral-800/80 sm:gap-5 sm:px-5 sm:py-6"
         >
-          <ProjectAnchor project={project}>
+          <Link
+            href={`/projects?project=${encodeURIComponent(project.id)}`}
+            className="min-w-0 flex-1"
+          >
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <span className="index-pill">{String(index + 1).padStart(2, '0')}</span>
               <h3 style={responsiveFontSizeStyle(settings.fontSizes.projectTitle)} className="font-semibold tracking-tight text-neutral-950 dark:text-neutral-50">
@@ -98,23 +71,15 @@ export async function ProjectList({
             <p style={fontSizeStyle(settings.fontSizes.projectTech)} className="mt-3 font-mono text-neutral-500 dark:text-neutral-500">
               {project.tech}
             </p>
-          </ProjectAnchor>
+          </Link>
           <div className="flex flex-shrink-0 items-center gap-2">
-            {isExternalLink(project.link) ? (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="arrow-box hidden sm:grid"
-                aria-label={`open ${project.title}`}
-              >
-                -&gt;
-              </a>
-            ) : (
-              <Link href={project.link} className="arrow-box hidden sm:grid" aria-label={`open ${project.title}`}>
-                -&gt;
-              </Link>
-            )}
+            <Link
+              href={`/projects?project=${encodeURIComponent(project.id)}`}
+              className="arrow-box hidden sm:grid"
+              aria-label={`open ${project.title} showcase`}
+            >
+              -&gt;
+            </Link>
           </div>
         </StaggerItem>
       ))}

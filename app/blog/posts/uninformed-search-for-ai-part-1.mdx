@@ -12,7 +12,6 @@ Hello buddy, whether you're taking your first steps into AI or already know the 
 
 ## Let's look back at two core search algorithms: BFS and DFS
 
-```
 ```mermaid
 flowchart TD
     1((1)) --- 2((2))
@@ -25,13 +24,12 @@ flowchart TD
 
 - **BFS** → Queue (FIFO)
 - **DFS** → Stack (LIFO)
-```
 
 ### What do they do exactly?
 
 Both follow a very similar mechanism. Take a node out of the queue or stack: if it's already visited, ignore it. Otherwise, mark it visited, add it to the result list (Closed, in visit order), and add its unvisited neighbors (Neighbors) to the queue or stack. If there are none, just take the next node waiting in the queue or stack.
 
-\`Note:\` When a node has multiple neighbors, we normally add them in alphabetical or numerical order (0-9, A-Z).
+`Note:` When a node has multiple neighbors, we normally add them in alphabetical or numerical order (0-9, A-Z).
 
 ```
 ### BFS
@@ -48,7 +46,7 @@ Both follow a very similar mechanism. Take a node out of the queue or stack: if 
 | 7 | `{}` | `{}` | `{1, 2, 3, 4, 5, 6, 7}` |
 ```
 
-=&gt; BFS simply checks each node and adds its neighbors level by level, without backtracking.
+=> BFS simply checks each node and adds its neighbors level by level, without backtracking.
 
 ```
 ### DFS
@@ -65,7 +63,7 @@ Both follow a very similar mechanism. Take a node out of the queue or stack: if 
 | 7 | `{}` | `{}` | `{1, 2, 4, 5, 3, 6, 7}` |
 ```
 
-=&gt; On the other hand, DFS dives deep into one branch and backtracks whenever it hits a dead end, until all nodes are visited.
+=> On the other hand, DFS dives deep into one branch and backtracks whenever it hits a dead end, until all nodes are visited.
 
 ### Pseudo code
 

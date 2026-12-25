@@ -16,7 +16,7 @@ Feel free to fork and customize this project for your own portfolio!
 - **Project Showcase:** Easily managed project portfolio loaded dynamically via JSON.
 - **TipTap Rich-Text Editor:** Embedded admin editor to manage and update site content directly.
 - **GitHub OAuth Authentication:** Private admin session powered by `NextAuth.js` v5.
-- **GitHub Notebook Explorer:** Integrated viewer linked to [my-note-book repository](https://github.com/notoxus/my-note-book).
+- **GitHub Docs Explorer:** Integrated viewer linked to [docs library repository](https://github.com/notoxus/docs-library).
 - **Complete SEO & Analytics:** Dynamic OpenGraph images, RSS feed, sitemap.xml, Vercel Analytics & Speed Insights.
 
 ---
@@ -160,10 +160,10 @@ To check the Docker prerequisites instead, run:
    AUTH_GITHUB_SECRET=your_github_client_secret
    ADMIN_GITHUB_USERNAME=your_github_username
 
-   # GitHub Content Sync & Notebook Integration
+   # GitHub Content Sync & Docs Integration
    GITHUB_TOKEN=your_personal_access_token
    GITHUB_OWNER=notoxus
-   GITHUB_REPO=my-note-book
+   GITHUB_REPO=docs-library
 
    ```
 

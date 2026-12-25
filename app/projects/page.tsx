@@ -1,34 +1,38 @@
-import { ProjectList } from 'app/components/project-list'
+import ProjectShowcase from 'app/components/ProjectShowcase'
+import { getProjects } from 'lib/projects'
 import { getSiteSettings } from 'lib/site-settings'
 import { fontSizeStyle, responsiveFontSizeStyle } from 'lib/font-sizes'
 import SearchInput from 'app/components/SearchInput'
 
 export const metadata = {
-  title: 'Projects',
+  title: 'Showcase',
   description:
-    'Tools and applications by Phuoc Thinh, built to practice systems thinking, automation, and software design.',
+    'Interactive project showcase by Phuoc Thinh with video walkthroughs and feature demos.',
   openGraph: {
-    title: 'Projects — Phuoc Thinh',
+    title: 'Showcase — Phuoc Thinh',
     description:
-      'Tools and applications by Phuoc Thinh, built to practice systems thinking, automation, and software design.',
+      'Interactive project showcase by Phuoc Thinh with video walkthroughs and feature demos.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Projects — Phuoc Thinh',
+    title: 'Showcase — Phuoc Thinh',
     description:
-      'Tools and applications by Phuoc Thinh, built to practice systems thinking, automation, and software design.',
+      'Interactive project showcase by Phuoc Thinh with video walkthroughs and feature demos.',
   },
 }
 
 export default async function ProjectsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>
+  searchParams: Promise<{ q?: string; project?: string }>
 }) {
-  const settings = await getSiteSettings()
-
-  const params = await searchParams
+  const [settings, projects, params] = await Promise.all([
+    getSiteSettings(),
+    getProjects(),
+    searchParams,
+  ])
   const q = params.q
+  const initialProjectId = params.project
 
   return (
     <section>
@@ -54,7 +58,17 @@ export default async function ProjectsPage({
         <SearchInput placeholder="Search projects by title, tech, or kind..." />
       </div>
 
-      <ProjectList searchQuery={q} />
+      <ProjectShowcase
+        projects={projects}
+        initialProjectId={initialProjectId}
+        searchQuery={q}
+        fontSizes={{
+          projectTitle: settings.fontSizes.projectTitle,
+          projectKind: settings.fontSizes.projectKind,
+          projectDescription: settings.fontSizes.projectDescription,
+          projectTech: settings.fontSizes.projectTech,
+        }}
+      />
     </section>
   )
 }

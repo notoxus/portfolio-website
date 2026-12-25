@@ -7,7 +7,12 @@ import {
   type Project,
   PROJECTS_CACHE_TAG,
 } from 'lib/projects'
-import { PROJECT_ACCENTS, type ProjectAccent } from 'lib/project-accents'
+import {
+  getYouTubeEmbedUrl,
+  normalizeProject,
+  slugifyProjectId,
+  validateProject,
+} from 'lib/project-media'
 import fs from 'fs'
 import path from 'path'
 
@@ -16,40 +21,6 @@ const REPO_PATH = 'content/projects.json'
 
 function isAdmin(login?: string) {
   return login === process.env.ADMIN_GITHUB_USERNAME
-}
-
-function slugify(value: string) {
-  return value
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, '-')
-    .replace(/[^a-z0-9-]/g, '')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
-}
-
-function normalizeProject(value: any, currentId: string): Project {
-  return {
-    id: currentId,
-    title: typeof value?.title === 'string' ? value.title.trim() : '',
-    kind: typeof value?.kind === 'string' ? value.kind.trim() : '',
-    accent: PROJECT_ACCENTS.includes(value?.accent as ProjectAccent) ? value.accent : 'green',
-    tech: typeof value?.tech === 'string' ? value.tech.trim() : '',
-    description: typeof value?.description === 'string' ? value.description.trim() : '',
-    link: typeof value?.link === 'string' ? value.link.trim() : '',
-    featured: value?.featured === true,
-  }
-}
-
-function validateProject(project: Project) {
-  return !!(
-    project.id &&
-    project.title &&
-    project.kind &&
-    project.tech &&
-    project.description &&
-    project.link
-  )
 }
 
 async function saveProjects(projects: Project[], message: string) {
@@ -104,9 +75,13 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   }
 
   const { project } = await req.json().catch(() => ({}))
-  const normalized = normalizeProject(project, slugify(id))
+  const normalized = normalizeProject(project, slugifyProjectId(id))
   if (!validateProject(normalized)) {
-    return NextResponse.json({ error: 'All project fields are required' }, { status: 400 })
+    const message =
+      normalized.youtubeUrl && !getYouTubeEmbedUrl(normalized.youtubeUrl)
+        ? 'Invalid YouTube URL'
+        : 'All required project fields must be filled'
+    return NextResponse.json({ error: message }, { status: 400 })
   }
 
   const nextProjects = [...projects]

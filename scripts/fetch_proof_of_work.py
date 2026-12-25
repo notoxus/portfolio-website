@@ -71,6 +71,7 @@ def fetch_merged_upstream_prs():
 def fetch_contributions_last_12_months():
     """Real contribution count via GraphQL. Returns None (not a fake number)
     if no token is available to query it."""
+    """You can also customize this for your hobby properly"""
     if not GITHUB_TOKEN:
         return None
 
@@ -115,7 +116,7 @@ def fetch_github_stats():
         print("Successfully updated proof-of-work metrics with real GitHub data.")
     except Exception as e:
         print(f"Error fetching GitHub stats: {e}", file=sys.stderr)
-        sys.exit(1)  # fail the Action loudly instead of leaving stale/wrong data
+        sys.exit(1)
 
 
 if __name__ == "__main__":

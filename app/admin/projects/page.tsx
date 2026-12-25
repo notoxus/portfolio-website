@@ -39,7 +39,7 @@ export default async function AdminProjectsPage() {
             target="_blank"
             className="text-xs text-neutral-400 transition-colors hover:text-neutral-700 dark:hover:text-neutral-300"
           >
-            view projects &#8599;
+            view showcase &#8599;
           </Link>
         </div>
         <p className="mb-2 text-xs leading-5 text-neutral-500 dark:text-neutral-400">
@@ -55,6 +55,16 @@ export default async function AdminProjectsPage() {
                   {project.featured && (
                     <span className="rounded-full bg-blue-500/15 px-2 py-0.5 text-[11px] font-bold text-blue-600 dark:text-blue-300">
                       Featured
+                    </span>
+                  )}
+                  {project.youtubeUrl && (
+                    <span className="rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-semibold text-red-600 dark:text-red-300">
+                      Video
+                    </span>
+                  )}
+                  {(project.demoImages?.length ?? 0) > 0 && (
+                    <span className="rounded-full bg-neutral-200/80 px-2 py-0.5 text-[10px] font-semibold text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
+                      {project.demoImages!.length} demos
                     </span>
                   )}
                 </div>

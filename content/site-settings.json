@@ -41,7 +41,7 @@
     },
     {
       "id": "projects",
-      "label": "projects",
+      "label": "showcase",
       "href": "/projects",
       "visible": true
     },
@@ -146,9 +146,9 @@
     ]
   },
   "projectsPage": {
-    "eyebrow": "My own open-source projects",
-    "title": "Publications",
-    "description": "Some projects I am still evolving and working on, hoping for your contributions."
+    "eyebrow": "Interactive product demos",
+    "title": "Showcase",
+    "description": "Explore each project with video walkthroughs, feature demo previews, and direct links to source."
   },
   "blogPage": {
     "eyebrow": "Where I share my knowledge",
