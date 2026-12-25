@@ -113,8 +113,8 @@ export default function TableOfContents({ tree }: { tree: MenuNodeData[] }) {
         )}
       </div>
 
-      {/* Desktop Sticky Sidebar */}
-      <div className="hidden lg:block sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto pr-2">
+      {/* Desktop Sidebar */}
+      <div className="hidden lg:block pr-2">
         <div className="text-[11px] font-black uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500 mb-3">
           On this page
         </div>

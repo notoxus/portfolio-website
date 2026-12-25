@@ -45,6 +45,9 @@ export async function POST(req: NextRequest) {
   if (metadata.language === 'vi' || metadata.language === 'en') {
     mdxLines.push(`language: '${metadata.language}'`)
   }
+  if (metadata.translationSlug) {
+    mdxLines.push(`translationSlug: '${metadata.translationSlug.replace(/'/g, "\\'")}'`)
+  }
   if (metadata.category) mdxLines.push(`category: '${metadata.category}'`)
   if (metadata.image) mdxLines.push(`image: '${metadata.image}'`)
   mdxLines.push('---', '', content)

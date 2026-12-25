@@ -10,6 +10,7 @@ export interface BlogPostData {
     category?: string
     image?: string
     language?: 'vi' | 'en'
+    translationSlug?: string
   }
 }
 

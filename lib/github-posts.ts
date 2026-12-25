@@ -12,6 +12,7 @@ export type PostMetadata = {
   image?: string
   category?: string
   language?: BlogLanguage
+  translationSlug?: string
 }
 
 export type BlogPost = {

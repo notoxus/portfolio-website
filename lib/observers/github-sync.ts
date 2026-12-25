@@ -68,7 +68,7 @@ export class GitHubSyncObserver implements BlogObserver {
   }
 
   private buildMDX(post: BlogPostData): string {
-    const { title, publishedAt, summary, category, image, language } = post.metadata
+    const { title, publishedAt, summary, category, image, language, translationSlug } = post.metadata
     const lines = [
       '---',
       `title: '${title.replace(/'/g, "\\'")}'`,
@@ -76,6 +76,7 @@ export class GitHubSyncObserver implements BlogObserver {
       `summary: '${summary.replace(/'/g, "\\'")}'`,
     ]
     if (language === 'vi' || language === 'en') lines.push(`language: '${language}'`)
+    if (translationSlug) lines.push(`translationSlug: '${translationSlug.replace(/'/g, "\\'")}'`)
     if (category) lines.push(`category: '${category}'`)
     if (image) lines.push(`image: '${image}'`)
     lines.push('---', '', post.content)

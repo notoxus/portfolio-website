@@ -1,11 +1,13 @@
 import { getBlogPosts } from 'lib/blog-utils'
+import { groupPostsByTranslation } from 'lib/blog-relations'
 import { BlogMenuBuilder } from 'lib/composite/menu-node'
 import CompositeMenu from 'app/components/CompositeMenu'
 
 export default async function BlogPostLayout({ children }: { children: React.ReactNode }) {
   const allPosts = await getBlogPosts()
-  // Composite pattern: builds a category tree from flat post list
-  const menuTree = BlogMenuBuilder.fromPosts(allPosts)
+  const groupedPosts = groupPostsByTranslation(allPosts).map((group) => group.primary)
+  // Composite pattern: builds a category tree from deduplicated post list
+  const menuTree = BlogMenuBuilder.fromPosts(groupedPosts)
 
   return (
     <div className="flex flex-col md:flex-row gap-10">

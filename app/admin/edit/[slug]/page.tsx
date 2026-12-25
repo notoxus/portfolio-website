@@ -4,6 +4,12 @@ import { useState, useEffect } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import MdxEditor from 'app/components/editor/MdxEditor'
 
+type TranslationCandidate = {
+  slug: string
+  title: string
+  language: 'vi' | 'en'
+}
+
 export default function EditPostPage() {
   const router = useRouter()
   const { slug } = useParams<{ slug: string }>()
@@ -12,6 +18,8 @@ export default function EditPostPage() {
   const [summary, setSummary] = useState('')
   const [category, setCategory] = useState('')
   const [language, setLanguage] = useState<'vi' | 'en'>('vi')
+  const [translationSlug, setTranslationSlug] = useState('')
+  const [translationCandidates, setTranslationCandidates] = useState<TranslationCandidate[]>([])
   const [publishedAt, setPublishedAt] = useState('')
   const [content, setContent] = useState('')
   const [saving, setSaving] = useState(false)
@@ -26,11 +34,19 @@ export default function EditPostPage() {
         setSummary(data.metadata.summary ?? '')
         setCategory(data.metadata.category ?? '')
         setLanguage(data.metadata.language === 'en' ? 'en' : 'vi')
+        setTranslationSlug(data.metadata.translationSlug ?? '')
         setPublishedAt(data.metadata.publishedAt ?? '')
         setContent(data.content ?? '')
         setLoaded(true)
       })
       .catch(() => setError('Failed to load post'))
+
+    fetch('/api/post')
+      .then((res) => (res.ok ? res.json() : { posts: [] }))
+      .then((data) => {
+        if (Array.isArray(data.posts)) setTranslationCandidates(data.posts)
+      })
+      .catch(() => {})
   }, [slug])
 
   const save = async () => {
@@ -48,7 +64,14 @@ export default function EditPostPage() {
           slug,
           content,
           event: 'POST_UPDATED',
-          metadata: { title, publishedAt, summary, category, language },
+          metadata: {
+            title,
+            publishedAt,
+            summary,
+            category,
+            language,
+            ...(translationSlug ? { translationSlug } : {}),
+          },
         }),
       })
       const data = await res.json()
@@ -120,16 +143,40 @@ export default function EditPostPage() {
             />
           </div>
         </div>
-        <div>
-          <label className="text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wide">Language *</label>
-          <select
-            value={language}
-            onChange={e => setLanguage(e.target.value as 'vi' | 'en')}
-            className="mt-1 w-full rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            <option value="vi">Tiếng Việt</option>
-            <option value="en">English</option>
-          </select>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label className="text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wide">Language *</label>
+            <select
+              value={language}
+              onChange={e => {
+                setLanguage(e.target.value as 'vi' | 'en')
+                setTranslationSlug('')
+              }}
+              className="mt-1 w-full rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="vi">Tiếng Việt</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div>
+            <label className="text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wide">
+              Linked translation ({language === 'vi' ? 'EN' : 'VI'})
+            </label>
+            <select
+              value={translationSlug}
+              onChange={e => setTranslationSlug(e.target.value)}
+              className="mt-1 w-full rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="">None</option>
+              {translationCandidates
+                .filter((item) => item.slug !== slug && item.language !== language)
+                .map((item) => (
+                  <option key={item.slug} value={item.slug}>
+                    [{item.language.toUpperCase()}] {item.title}
+                  </option>
+                ))}
+            </select>
+          </div>
         </div>
         <div>
           <label className="text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wide">Summary *</label>

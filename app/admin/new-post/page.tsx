@@ -1,8 +1,14 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import MdxEditor from 'app/components/editor/MdxEditor'
+
+type TranslationCandidate = {
+  slug: string
+  title: string
+  language: 'vi' | 'en'
+}
 
 const today = new Date().toISOString().split('T')[0]
 
@@ -13,7 +19,18 @@ export default function NewPostPage() {
   const [summary, setSummary] = useState('')
   const [category, setCategory] = useState('')
   const [language, setLanguage] = useState<'vi' | 'en'>('vi')
+  const [translationSlug, setTranslationSlug] = useState('')
+  const [translationCandidates, setTranslationCandidates] = useState<TranslationCandidate[]>([])
   const [publishedAt, setPublishedAt] = useState(today)
+
+  useEffect(() => {
+    fetch('/api/post')
+      .then((res) => (res.ok ? res.json() : { posts: [] }))
+      .then((data) => {
+        if (Array.isArray(data.posts)) setTranslationCandidates(data.posts)
+      })
+      .catch(() => {})
+  }, [])
   const [content, setContent] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -41,7 +58,14 @@ export default function NewPostPage() {
           slug,
           content,
           event: 'POST_CREATED',
-          metadata: { title, publishedAt, summary, category, language },
+          metadata: {
+            title,
+            publishedAt,
+            summary,
+            category,
+            language,
+            ...(translationSlug ? { translationSlug } : {}),
+          },
         }),
       })
       const data = await res.json()
@@ -128,16 +152,40 @@ export default function NewPostPage() {
           </div>
         </div>
 
-        <div>
-          <label className="text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wide">Language *</label>
-          <select
-            value={language}
-            onChange={e => setLanguage(e.target.value as 'vi' | 'en')}
-            className="mt-1 w-full rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            <option value="vi">Tiếng Việt</option>
-            <option value="en">English</option>
-          </select>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label className="text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wide">Language *</label>
+            <select
+              value={language}
+              onChange={e => {
+                setLanguage(e.target.value as 'vi' | 'en')
+                setTranslationSlug('')
+              }}
+              className="mt-1 w-full rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="vi">Tiếng Việt</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div>
+            <label className="text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wide">
+              Linked translation ({language === 'vi' ? 'EN' : 'VI'})
+            </label>
+            <select
+              value={translationSlug}
+              onChange={e => setTranslationSlug(e.target.value)}
+              className="mt-1 w-full rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="">None</option>
+              {translationCandidates
+                .filter((item) => item.language !== language)
+                .map((item) => (
+                  <option key={item.slug} value={item.slug}>
+                    [{item.language.toUpperCase()}] {item.title}
+                  </option>
+                ))}
+            </select>
+          </div>
         </div>
       </div>
 
