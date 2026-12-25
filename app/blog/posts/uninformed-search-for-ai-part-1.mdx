@@ -1,0 +1,122 @@
+---
+title: 'Uninformed Search For AI (Part 1)'
+publishedAt: '2026-12-25'
+summary: 'Let\'s revise about Graph Theory (Discrete Math), and look at their practice application in AI field!!!'
+language: 'en'
+category: 'Artificial Intelligent'
+---
+
+# Uninformed Search For AI #1 - Revision
+
+Hello buddy, whether you're taking your first steps into AI or already know the field, definitions and agent diagrams only get us so far. When we jump straight into **heavy academic theory**, nothing really sticks. Have you felt that too? Alright, let's break each small concept down **visually**, like total beginners.
+
+## Let's look back at two core search algorithms: BFS and DFS
+
+```
+```mermaid
+flowchart TD
+    1((1)) --- 2((2))
+    1((1)) --- 3((3))
+    2((2)) --- 4((4))
+    2((2)) --- 5((5))
+    3((3)) --- 6((6))
+    3((3)) --- 7((7))
+```
+
+- **BFS** → Queue (FIFO)
+- **DFS** → Stack (LIFO)
+```
+
+### What do they do exactly?
+
+Both follow a very similar mechanism. Take a node out of the queue or stack: if it's already visited, ignore it. Otherwise, mark it visited, add it to the result list (Closed, in visit order), and add its unvisited neighbors (Neighbors) to the queue or stack. If there are none, just take the next node waiting in the queue or stack.
+
+\`Note:\` When a node has multiple neighbors, we normally add them in alphabetical or numerical order (0-9, A-Z).
+
+```
+### BFS
+
+| Current Node | Neighbors | Queue | Closed |
+| :---: | :---: | :---: | :---: |
+| | | `{1}` | `{}` |
+| 1 | `{2, 3}` | `{2, 3}` | `{1}` |
+| 2 | `{4, 5}` | `{3, 4, 5}` | `{1, 2}` |
+| 3 | `{6, 7}` | `{4, 5, 6, 7}` | `{1, 2, 3}` |
+| 4 | `{}` | `{5, 6, 7}` | `{1, 2, 3, 4}` |
+| 5 | `{}` | `{6, 7}` | `{1, 2, 3, 4, 5}` |
+| 6 | `{}` | `{7}` | `{1, 2, 3, 4, 5, 6}` |
+| 7 | `{}` | `{}` | `{1, 2, 3, 4, 5, 6, 7}` |
+```
+
+=&gt; BFS simply checks each node and adds its neighbors level by level, without backtracking.
+
+```
+### DFS
+
+| Current Node | Neighbors | Stack | Closed |
+| :---: | :---: | :---: | :---: |
+| | | `{1}` | `{}` |
+| 1 | `{2, 3}` | `{2, 3}` | `{1}` |
+| 2 | `{4, 5}` | `{4, 5, 3}` | `{1, 2}` |
+| 4 | `{}` | `{5, 3}` | `{1, 2, 4}` |
+| 5 | `{}` | `{3}` | `{1, 2, 4, 5}` |
+| 3 | `{6, 7}` | `{6, 7}` | `{1, 2, 4, 5, 3}` |
+| 6 | `{}` | `{7}` | `{1, 2, 4, 5, 3, 6}` |
+| 7 | `{}` | `{}` | `{1, 2, 4, 5, 3, 6, 7}` |
+```
+
+=&gt; On the other hand, DFS dives deep into one branch and backtracks whenever it hits a dead end, until all nodes are visited.
+
+### Pseudo code
+
+◼ Input: G = (V, E), start from v\
+◼ Result: Nodes list of G\
+◼ Algorithm: 
+
+```
+BFS(v)
+  for each u ∈ V do
+    visited[u] = false
+
+  L = ∅
+  EnQueue(L,v);
+  visited[v] = true
+
+  while (L ≠ ∅) do {
+    u = DeQueue (L)
+    Handling u
+
+    for each neighbors z of u do { 
+      if (visited[z]==false) { 
+        EnQueue (L, z)
+        visited[z] = true
+      }
+    }
+}
+```
+
+```
+DFS(v)
+  for u ∈ V do
+    visited[u] = false
+
+  L = ∅
+  Push(L, v);
+  visited[v] = true
+
+  while (L ≠ ∅) do {
+    u = Pop(L)
+    Handling u
+
+  for each neighbor z of u do {
+    if (visited[z]==false){
+      Push (L, z)
+      visited[z] = true
+    }
+  }
+}
+```
+
+### Practice with Leetcode (Problem I solved)
+
+In the next blog, we'll expand on this with three more core search algorithms widely used in AI. Thanks for reading. If you guy have any questions, let's discuss them in the comments below!
