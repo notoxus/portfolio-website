@@ -31,7 +31,6 @@ Both follow a very similar mechanism. Take a node out of the queue or stack: if 
 
 `Note:` When a node has multiple neighbors, we normally add them in alphabetical or numerical order (0-9, A-Z).
 
-```
 ### BFS
 
 | Current Node | Neighbors | Queue | Closed |
@@ -44,11 +43,9 @@ Both follow a very similar mechanism. Take a node out of the queue or stack: if 
 | 5 | `{}` | `{6, 7}` | `{1, 2, 3, 4, 5}` |
 | 6 | `{}` | `{7}` | `{1, 2, 3, 4, 5, 6}` |
 | 7 | `{}` | `{}` | `{1, 2, 3, 4, 5, 6, 7}` |
-```
 
 => BFS simply checks each node and adds its neighbors level by level, without backtracking.
 
-```
 ### DFS
 
 | Current Node | Neighbors | Stack | Closed |
@@ -61,7 +58,6 @@ Both follow a very similar mechanism. Take a node out of the queue or stack: if 
 | 3 | `{6, 7}` | `{6, 7}` | `{1, 2, 4, 5, 3}` |
 | 6 | `{}` | `{7}` | `{1, 2, 4, 5, 3, 6}` |
 | 7 | `{}` | `{}` | `{1, 2, 4, 5, 3, 6, 7}` |
-```
 
 => On the other hand, DFS dives deep into one branch and backtracks whenever it hits a dead end, until all nodes are visited.
 

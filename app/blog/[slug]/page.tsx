@@ -89,15 +89,15 @@ export default async function Blog({ params }) {
         )}
       </div>
 
-      <div className="flex flex-col xl:flex-row gap-10 items-start">
-        <div className="flex-1 min-w-0 max-w-prose">
+      <div className="flex flex-col xl:flex-row gap-8 xl:gap-10 items-start">
+        <div className="flex-1 min-w-0 w-full">
           <article className="prose max-w-none">
             <CustomMDX source={post.content} />
           </article>
         </div>
 
         {tocTree.length > 0 && (
-          <div className="w-full xl:w-52 flex-shrink-0 xl:sticky xl:top-24">
+          <div className="w-full xl:w-56 flex-shrink-0 xl:sticky xl:top-24">
             <TableOfContents tree={tocTree} />
           </div>
         )}
