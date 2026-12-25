@@ -52,12 +52,12 @@ export default async function AdminDashboard() {
           </p>
         </Link>
         <Link
-          href="/admin/docs"
+          href="/admin/books"
           className="surface-panel rounded-2xl p-4 transition hover:border-blue-500"
         >
-          <span className="text-sm font-semibold">Docs Library</span>
+          <span className="text-sm font-semibold">Books Collection</span>
           <p className="mt-1 text-xs leading-5 text-neutral-500 dark:text-neutral-400">
-            Configure the docs repository, labels, and typography.
+            Configure the books repository, subfolder path, labels, and typography.
           </p>
         </Link>
         <Link

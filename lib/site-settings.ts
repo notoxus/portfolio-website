@@ -106,12 +106,13 @@ export type SiteSettings = {
     title: string
     description: string
   }
-  docsPage: {
+  bookPage: {
     title: string
     description: string
     owner: string
     repo: string
     branch: string
+    path: string
   }
   footer: {
     title: string
@@ -159,7 +160,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     { id: 'home', label: 'home', href: '/', visible: true },
     { id: 'blog', label: 'blog', href: '/blog', visible: true },
     { id: 'projects', label: 'projects', href: '/projects', visible: true },
-    { id: 'docs', label: 'docs library', href: '/docs', visible: true },
+    { id: 'books', label: 'books', href: '/books', visible: true },
   ],
   fontSizes: DEFAULT_FONT_SIZES,
   home: {
@@ -231,12 +232,13 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     description:
       'Vietnamese and English write-ups on networking, Linux, security fundamentals, and software design.',
   },
-  docsPage: {
-    title: 'Docs Library',
+  bookPage: {
+    title: 'Books Collection',
     description: 'Interactive explorer with direct raw access to my GitHub assets.',
     owner: 'notoxus',
     repo: 'docs',
     branch: 'main',
+    path: 'book',
   },
   footer: {
     title: "Let's connect",
@@ -452,13 +454,14 @@ export function normalizeSiteSettings(value: any): SiteSettings {
       title: asString(value?.blogPage?.title, defaults.blogPage.title),
       description: asString(value?.blogPage?.description, defaults.blogPage.description),
     },
-    docsPage: {
-    title: asString(value?.docsPage?.title, defaults.docsPage.title),
-    description: asString(value?.docsPage?.description, defaults.docsPage.description),
-    owner: asString(value?.docsPage?.owner, defaults.docsPage.owner),
-    repo: asString(value?.docsPage?.repo, defaults.docsPage.repo),
-    branch: asString(value?.docsPage?.branch, defaults.docsPage.branch),
-  },
+    bookPage: {
+      title: asString(value?.bookPage?.title, defaults.bookPage.title),
+      description: asString(value?.bookPage?.description, defaults.bookPage.description),
+      owner: asString(value?.bookPage?.owner, defaults.bookPage.owner),
+      repo: asString(value?.bookPage?.repo, defaults.bookPage.repo),
+      branch: asString(value?.bookPage?.branch, defaults.bookPage.branch),
+      path: asString(value?.bookPage?.path, defaults.bookPage.path).replace(/^\/+|\/+$/g, ''),
+    },
     footer: {
       title: asString(value?.footer?.title, defaults.footer.title),
       description: asString(value?.footer?.description, defaults.footer.description),

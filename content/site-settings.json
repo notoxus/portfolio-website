@@ -46,9 +46,9 @@
       "visible": true
     },
     {
-      "id": "docs",
-      "label": "docs",
-      "href": "/docs",
+      "id": "books",
+      "label": "books",
+      "href": "/books",
       "visible": true
     }
   ],
@@ -75,9 +75,9 @@
     "postSummary": 14,
     "postMeta": 12,
     "postBadge": 12,
-    "docsTitle": 24,
-    "docsDescription": 16,
-    "docsFile": 14,
+    "booksTitle": 24,
+    "booksDescription": 16,
+    "booksFile": 14,
     "navigationLabel": 14,
     "footerTitle": 14,
     "footerDescription": 14,
@@ -155,12 +155,13 @@
     "title": "Blog",
     "description": "These posts are an experiential process and the things I have deeply absorbed."
   },
-  "docsPage": {
-    "title": "Docs Library",
+  "bookPage": {
+    "title": "Books Collection",
     "description": "Interactive explorer with direct raw access to my GitHub assets.",
     "owner": "notoxus",
-    "repo": "docs-library",
-    "branch": "main"
+    "repo": "docs",
+    "branch": "main",
+    "path": "book"
   },
   "footer": {
     "title": "Let's connect",

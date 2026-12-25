@@ -39,9 +39,9 @@ export type FontSizeSettings = {
   postSummary: FontSize
   postMeta: FontSize
   postBadge: FontSize
-  docsTitle: FontSize
-  docsDescription: FontSize
-  docsFile: FontSize
+  booksTitle: FontSize
+  booksDescription: FontSize
+  booksFile: FontSize
   navigationLabel: FontSize
   footerTitle: FontSize
   footerDescription: FontSize
@@ -71,9 +71,9 @@ export const DEFAULT_FONT_SIZES: FontSizeSettings = {
   postSummary: 14,
   postMeta: 12,
   postBadge: 12,
-  docsTitle: 24,
-  docsDescription: 16,
-  docsFile: 14,
+  booksTitle: 24,
+  booksDescription: 16,
+  booksFile: 14,
   navigationLabel: 14,
   footerTitle: 14,
   footerDescription: 14,
